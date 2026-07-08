@@ -14,7 +14,7 @@
     </div>
 
     <!--Title-->
-    <div class="titlesection" style="background-image:url('placeholder');">
+    <div class="titlesection" style="background-image:url('resources/Spin Drawing Tool Thumbnail.png');">
         <div>
             <h1>Spin Drawing Tool</h1>
         </div>
@@ -28,54 +28,112 @@
                     <!--FPS Text-->
                     <p id="fps text" style="text-align:center;"> FPS: </p>
 
-                    <div class="center">
+                    <div class="center" style="margin:5px;">
                         <!--Iterations-->
                         <div class="column">
-                            <input type="range" min="1" max="10" step="1" value="1" style="width: 25vw;" oninput="iterations = parseInt(this.value, 10); maxIterationsText.textContent = `Iterations: ${this.value}`" />
-                            <p id="max iterations text" style="text-align:center;"> Iterations: 1 </p>
+                            <input type="range" min="1" max="10" step="1" value="1" style="width: 25vw;" oninput="iterations = parseInt(this.value, 10); maxIterationsText.textContent = `Iterations: ${this.value}`; updateCode();" />
+                            <p id="max iterations text" style="text-align: center; margin: 5px;"> Iterations: 1 </p>
                         </div>
                         <!--Speed-->
                         <div class="column">
-                            <input type="range" min="-4" max="2" step="0.25" value="0" style="width: 25vw;" oninput="speedMultiplier = 10 ** parseFloat(this.value, 10); speedText.textContent = `Speed: ${speedMultiplier}`" />
-                            <p id="speed text" style="text-align:center;"> Speed: 1 </p>
+                            <input type="range" min="-4" max="2" step="0.25" value="0" style="width: 25vw;" oninput="speedMultiplier = 10 ** parseFloat(this.value, 10); speedText.textContent = `Speed: ${Math.round(speedMultiplier * 100) / 100}x`; updateCode();" />
+                            <p id="speed text" style="text-align: center; margin: 5px;"> Speed: 1x </p>
                         </div>
                     </div>
 
                     <!--Arms Amount-->
                     <div class="center">
-                        <div class="column" style="margin: 30px;">
+                        <div class="column" style="margin: 5px;">
                             <p style="text-align:center; margin: 15px;"> Amount of Drawing Arms </p>
-                            <input type="number" min="1" step="1" value="3" style="width: 300px;" oninput="armsAmount = parseInt(this.value, 10); resetArmsInput();" />
+                            <input type="number" min="1" step="1" value="3" style="width: 300px;" oninput="armsAmount = parseInt(this.value, 10); resetArmsInput(); updateSVG(false); updateCode();" />
                         </div>
                     </div>
 
                     <!--Lists-->
-                    <div class="center">
+                    <div class="center" style="margin:10px;">
+                        <!--Length-->
                         <div class="column">
                             <p style="text-align: center; margin: 5px;"> Length </p>
-                            <div style="width: 25vw; border: none; margin: 0px; padding: 10px;" id="arms length list">
+                            <div style="width: 20vw; border: none; margin: 0px; padding: 5px;" id="arms length list">
 
                             </div>
                         </div>
+                        <!--Speed-->
                         <div class="column">
                             <p style="text-align: center; margin: 5px;"> Speed </p>
-                            <div style="width: 25vw; border: none; margin: 0px; padding: 10px;" id="arms speed list">
+                            <div style="width: 20vw; border: none; margin: 0px; padding: 5px;" id="arms speed list">
+
+                            </div>
+                        </div>
+                        <!--Rotation-->
+                        <div class="column">
+                            <p style="text-align: center; margin: 5px;"> Rotation </p>
+                            <div style="width: 20vw; border: none; margin: 0px; padding: 5px;" id="arms rotation list">
 
                             </div>
                         </div>
                     </div>
 
-                    <!--Pause/Resume-->
+                    <!--Save Code-->
+                    <div class="center" style="margin:0px;">
+                        <div class="column" style="margin: 0px;">
+                            <p style="text-align:center; margin: 15px;"> Arms Data </p>
+                            <input id="save code input" type="text" style="width: 75vw;" oninput="try { ({ armsAmount, armsLength, armsRotation, armsSpeed } = JSON.parse(this.value)); resetArmsInput(); updateSVG(false); } catch (error) {  }" />
+                        </div>
+                    </div>
+
+                    <!--Display-->
+                    <div class="center" style="margin:0px;">
+                        <div style="display: flex; justify-content: center; border: none; margin: 0px; padding: 0px;">
+                            <!--Line-->
+                            <div class="column" style="margin: 15px;">
+                                <p style="text-align:center; margin: 15px;"> Line </p>
+                                <div style="display: flex; justify-content: center; border: none; margin: 0px; padding: 0px; border-radius: 0px;">
+                                    <input type="color" value="blue" style="" oninput="drawPath.setAttribute('stroke', this.value)" />
+                                    <input type="range" min="0.01" max="10" step="0.01" value="3" oninput="drawPath.setAttribute('stroke-width', parseFloat(this.value)); lineWidthText.textContent = `${parseFloat(this.value).toFixed(2)}px`" />
+                                    <p id="line width text" style="margin: 0px;"> 3.00px </p>
+                                </div>
+                            </div>
+                            <!--Arm-->
+                            <div class="column" style="margin: 15px;">
+                                <p style="text-align:center; margin: 15px;"> Arm </p>
+                                <div style="display: flex; justify-content: center; border: none; margin: 0px; padding: 0px; border-radius: 0px;">
+                                    <input type="color" style="" oninput="armsColour = this.value; resetArmsInput(); updateSVG(false);" />
+                                    <input type="range" min="0.01" max="10" step="0.01" value="3" oninput="armsWidth = this.value; resetArmsInput(); updateSVG(false); armWidthText.textContent = `${parseFloat(this.value).toFixed(2)}px`;" />
+                                    <p id="arm width text" style="margin: 0px;"> 3.00px </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="center">
+                        <!--Pause/Resume-->
                         <div style="border:none; display:inline-flex; width:auto;">
                             <div class="column" style="width: 100px; display: flex; align-items: center;">
-                                <button type="button" style="width:100px; height: 50px;" onmousedown="isRunning = !isRunning; this.textContent = isRunning ? 'Pause' : 'Resume'; "> Start </button>
+                                <button type="button" style="width:100px; height: 50px;" onmousedown="isRunning = !isRunning; this.textContent = isRunning ? 'Pause' : 'Resume'; updateCode();"> Start </button>
                             </div>
                         </div>
 
+                        <!--Step-->
                         <div style="border:none; display:inline-flex; width:auto;">
-                            <button type="button" style="width:100px; height: 50px;" onmousedown="resetSVGPath()"> Erase </button>
-                            <!--</div>-->
+                            <div class="column" style="width: 100px; display: flex; align-items: center;">
+                                <button type="button" style="width:100px; height: 50px;" onmousedown="for (let iteration = 0; iteration < iterations; iteration++) { updateSVG(); }"> Step </button>
+                            </div>
+                        </div>
+
+                        <!--Erase-->
+                        <div style="border:none; display:inline-flex; width:auto;">
+                            <button type="button" style="width:100px; height: 50px;" onmousedown="resetSVGPath();"> Erase </button>
+                        </div>
+
+                        <!--Download-->
+                        <div style="border:none; display:inline-flex; width:auto;">
+                            <button type="button" style="width:100px; height: 50px;" onmousedown="downloadDrawing()"> Download </button>
+                        </div>
+
+                        <!--Reset-->
+                        <div style="border:none; display:inline-flex; width:auto;">
+                            <button type="button" style="width:100px; height: 50px;" onmousedown="if (confirm('Reset all settings?')) window.location.reload();"> Reset </button>
                         </div>
                     </div>
 
@@ -96,7 +154,7 @@
 
     <script>
         // SETUP ===================================================================================
-        /** @type {SVGElement} */
+        /** @type {SVGElementement} */
         const svg = document.getElementById('svg');
         const drawPath = svg.querySelector('path');
         const CANVAS_WIDTH = svg.width.baseVal.value;
@@ -107,28 +165,70 @@
         var lastTimestamp = -1;
         var isRunningFrame = false;
 
+        // Buttons
+        function downloadDrawing() {
+            // FUNCTION ORIGINATED FROM GEMINI because idk how to code this yet
+            for (armPath of armPaths) armPath.setAttribute('stroke', 'transparent');
+            svg.style.border = 'none';
+
+            const serializer = new XMLSerializer();
+            let source = serializer.serializeToString(svg);
+
+            if (!source.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
+                source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+
+            const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+
+            const downloadLink = document.createElement("a");
+            downloadLink.href = url;
+            downloadLink.download = "[SunE's Website] spin tool drawing.svg";
+
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+
+            document.body.removeChild(downloadLink);
+            URL.revokeObjectURL(url);
+
+            for (armPath of armPaths) armPath.setAttribute('stroke', 'black');
+            svg.style.border = '5px solid #1b374f';
+        }
+
         // Arms + Drawing SVG
         /** @type {HTMLParagraphElement} */
         const maxIterationsText = document.getElementById('max iterations text');
         /** @type {HTMLParagraphElement} */
         const speedText = document.getElementById('speed text');
+        /** @type {HTMLParagraphElement} */
+        const lineWidthText = document.getElementById('line width text');
+        /** @type {HTMLParagraphElement} */
+        const armWidthText = document.getElementById('arm width text');
         const armsLengthList = document.getElementById('arms length list');
         const armsSpeedList = document.getElementById('arms speed list');
+        const armsRotationList = document.getElementById('arms rotation list');
+        /** @type {HTMLInputElement} */
+        const saveCodeInput = document.getElementById('save code input');
 
         var isRunning = false;
         var iterations = 1;
         var armsAmount = 3;
         var path = "";      // Path d attribute
         var armPaths = [];  // Path nodes
+        var armsColour = "black";
+        var armsWidth = "3";
         const DEFAULT_ARM_LENGTH = 25;
         var armsLength = [125, 62.5, 37.5];
         var armsRotation = [0, 0, 0];
+        var armsRotationInput = [];
+        var armsRotationInputText = [];
         const DEFAULT_ARM_SPEED = 10;
         var armsSpeed = [10, -9.4, -10];
         var speedMultiplier = 1;
         var pointsX = [];
         var pointsY = [];
 
+        // Functions
         function degToRad(degrees) {
             return degrees / 360 * 2 * Math.PI;
         }
@@ -142,6 +242,7 @@
                 armsRotation[i] %= 360;
                 x += armsLength[i] * Math.cos(degToRad(armsRotation[i]));
                 y += armsLength[i] * Math.sin(degToRad(armsRotation[i]));
+
             }
             pointsX.push(x);
             pointsY.push(y);
@@ -150,11 +251,42 @@
         function getArmPosition(armIndex) {
             let x = CANVAS_WIDTH / 2;
             let y = CANVAS_HEIGHT / 2;
-            for (let i = 0; i < armIndex;  i++) {
+            for (let i = 0; i < armIndex; i++) {
                 x += armsLength[i] * Math.cos(degToRad(armsRotation[i]));
                 y += armsLength[i] * Math.sin(degToRad(armsRotation[i]));
             }
             return [x, y];
+        }
+
+        function updateSVG(moveArms = true) {
+            if (moveArms) updateArms();
+
+            // Update Path
+            if (pointsX.length == 4) {
+                let x0 = pointsX[0], y0 = pointsY[0];
+                let x1 = pointsX[1], y1 = pointsY[1];
+                let x2 = pointsX[2], y2 = pointsY[2];
+                let x3 = pointsX[3], y3 = pointsY[3];
+                path += `C ${x1 + (x2 - x0) / 6},${y1 + (y2 - y0) / 6} ${x2 - (x3 - x1) / 6},${y2 - (y3 - y1) / 6} ${x2},${y2} `;
+
+                pointsX.shift();
+                pointsY.shift();
+            }
+            drawPath.setAttribute('d', path + `L ${pointsX[pointsX.length - 1]},${pointsY[pointsY.length - 1]}`);  // UPDATE PATH ===================
+
+            // Update Arms
+            for (let i = 0; i < armsAmount; i++) {
+                let x, y, x1, y1;
+                [x1, y1] = i == 0 ? [CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2] : getArmPosition(i);
+                [x, y] = getArmPosition(i + 1);
+                armPaths[i].setAttribute('d', `M ${x1},${y1} L ${x},${y}`);
+                armsRotationInput[i].value = armsRotation[i];
+                armsRotationInputText[i].textContent = `${Math.round(armsRotation[i])}°`;
+            }
+        }
+
+        function updateCode() {
+            saveCodeInput.value = JSON.stringify({ armsAmount, armsLength, armsRotation, armsSpeed });
         }
 
         function resetArmsInput() {
@@ -164,8 +296,8 @@
             for (let i = 0; i < armsAmount; i++) {
                 let armPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                 armPath.setAttribute('d', 'M 0,0');
-                armPath.setAttribute('stroke', 'black');
-                armPath.setAttribute('stroke-width', '3');
+                armPath.setAttribute('stroke', armsColour);
+                armPath.setAttribute('stroke-width', armsWidth);
                 svg.appendChild(armPath);
                 armPaths.push(armPath);
             }
@@ -180,30 +312,69 @@
             // Interactable Input Lists
             armsLengthList.replaceChildren();
             armsSpeedList.replaceChildren();
+            armsRotationList.replaceChildren();
+            armsRotationInput.length = 0;
+            armsRotationInputText.length = 0;
             for (let i = 0; i < armsAmount; i++) {
                 let lengthInput = document.createElement('input');
                 lengthInput.setAttribute('type', 'number');
                 lengthInput.setAttribute('value', armsLength[i]);
-                lengthInput.setAttribute('style', 'width: 100%');
-                lengthInput.setAttribute('oninput', `armsLength[${i}] = parseFloat(this.value, 10)`);
+                lengthInput.setAttribute('oninput', `armsLength[${i}] = parseFloat(this.value, 10);  updateCode();`);
+                lengthInput.style.width = '90%';
+                lengthInput.style.margin = '5px';
                 armsLengthList.appendChild(lengthInput);
 
                 let speedInput = document.createElement('input');
                 speedInput.setAttribute('type', 'number');
                 speedInput.setAttribute('value', armsSpeed[i]);
-                speedInput.setAttribute('style', 'width: 100%');
-                speedInput.setAttribute('oninput', `armsSpeed[${i}] = parseFloat(this.value, 10)`);
+                speedInput.setAttribute('oninput', `armsSpeed[${i}] = parseFloat(this.value, 10);  updateCode();`);
+                speedInput.style.width = '90%';
+                speedInput.style.margin = '5px';
                 armsSpeedList.appendChild(speedInput);
+
+                let rotationInputDiv = document.createElement('div');
+                rotationInputDiv.style.display = 'flex';
+                rotationInputDiv.style.border = 'none';
+                rotationInputDiv.style.padding = '0px';
+                rotationInputDiv.style.margin = '0px';
+                let rotationInput = document.createElement('input');
+                let rotationInputText = document.createElement('p');
+                rotationInputDiv.appendChild(rotationInput);
+                rotationInputDiv.appendChild(rotationInputText);
+                rotationInputText.textContent = `${Math.round(armsRotation[i])}°`;
+                rotationInputText.style.width = '150px';
+                rotationInputText.style.margin = '8px';
+                rotationInputText.style.height = '15px';
+                rotationInput.setAttribute('type', 'range');
+                rotationInput.setAttribute('value', armsRotation[i]);
+                rotationInput.setAttribute('min', '0');
+                rotationInput.setAttribute('max', '359.99');
+                rotationInput.setAttribute('step', '0.01');
+                rotationInput.setAttribute('oninput', `armsRotation[${i}] = parseFloat(this.value, 10); updateSVG(false); armsRotationInputText[${i}].textContent = \`\${this.value}°\`; updateCode();`);
+                rotationInput.style.width = '100%';
+                rotationInput.style.height = '15px';
+                rotationInput.style.margin = '8px';
+                armsRotationList.appendChild(rotationInputDiv);
+                armsRotationInputText.push(rotationInputText);
+                armsRotationInput.push(rotationInput);
             }
         }
 
         function resetSVGPath() {
-            path = `M ${pointsX[pointsX.length - 1]},${pointsY[pointsY.length - 1]} `;
+            var [x, y] = getArmPosition(armsAmount);
+            pointsX.length = 1;
+            pointsX[0] = x;
+            pointsY.length = 1;
+            pointsY[0] = y;
+            path = `M ${pointsX[0]},${pointsY[0]} `;
+            updateSVG(false);
         }
 
-        updateArms();
+        // Start Sequence
+        //updateArms();
         resetArmsInput();
         resetSVGPath();
+        updateCode();
 
         // UPDATE ===================================================================================
         function update(timestamp) {
@@ -213,45 +384,17 @@
             let deltaTime = timestamp - lastTimestamp;
             lastTimestamp = timestamp;
 
-            //if (isRunningFrame) {
-            //    isRunningFrame = false;
-            //    while (!isRunningFrame);
-            //}
-            //isRunningFrame = true;
-
             // FPS Text
             fpsText.textContent = `FPS: ${Math.round(1 / (deltaTime / 1000))}`;
 
             // Drawing
             if (isRunning) {
                 for (let iteration = 0; iteration < iterations; iteration++) {
-                    updateArms();
-                    
-                    if (pointsX.length == 4) {
-                        let x0 = pointsX[0], y0 = pointsY[0];
-                        let x1 = pointsX[1], y1 = pointsY[1];
-                        let x2 = pointsX[2], y2 = pointsY[2];
-                        let x3 = pointsX[3], y3 = pointsY[3];
-                        path += `C ${x1 + (x2 - x0) / 6},${y1 + (y2 - y0) / 6} ${x2 - (x3 - x1) / 6},${y2 - (y3 - y1) / 6} ${x2},${y2} `;
-
-                        pointsX.shift();
-                        pointsY.shift();
-                        drawPath.setAttribute('d', path + `L ${x3},${y3}`);  // UPDATE PATH ===================
-                    }
-                    for (let i = 0; i < armsAmount; i++) {
-                        let x, y, x1, y1;
-                        [x1, y1] = i == 0 ? [CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2] : getArmPosition(i);
-                        [x, y] = getArmPosition(i + 1);
-                        armPaths[i].setAttribute('d', `M ${x1},${y1} L ${x},${y}`)
-                    }
-                    //console.log(armsRotation);
+                    updateSVG();
                 }
             }
 
             requestAnimationFrame(update);
-
-            //while (isRunningFrame);
-            //isRunningFrame = true;
         }
 
         requestAnimationFrame(update);
